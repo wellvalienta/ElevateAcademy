@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevate Academy — бесплатный пробный урок английского</title>
+<meta name="description" content="Онлайн-академия английского языка. Мини-группы по 3–4 человека, разговорная практика на каждом уроке. Запишитесь на бесплатный пробный урок.">
+<meta property="og:title" content="Elevate Academy — бесплатный пробный урок">
+<meta property="og:description" content="Kids English, General English, IELTS. Мини-группы по 3–4 человека. Оставьте заявку — мы свяжемся с вами.">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#3d1240; --plum2:#5a2a5e; --violet:#7b3fb3; --violet2:#9b5bd1;
+    --pink:#e8559b; --pink2:#f07fb4; --lav:#efe3fb; --lav2:#e2cff6;
+    --card:rgba(255,255,255,.72); --line:rgba(123,63,179,.16);
+    --grad:linear-gradient(95deg,#f07fb4 0%,#e0489a 40%,#9b5bd1 100%);
+    --btn:linear-gradient(180deg,#8a4cc4 0%,#6a2fa3 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',system-ui,sans-serif;color:var(--plum);line-height:1.5;
+       background:linear-gradient(180deg,#f3e9fc 0%,#ecdffa 50%,#f3e9fc 100%);min-height:100vh;overflow-x:hidden}
+  /* soft waves */
+  .waves{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .waves svg{position:absolute;width:70vw;max-width:760px;opacity:.55}
+  .waves .w1{top:-6vw;left:-14vw}
+  .waves .w2{bottom:-8vw;right:-16vw;transform:rotate(180deg)}
+  main,header,footer{position:relative;z-index:1}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  img{max-width:100%;display:block}
+
+  header{padding:14px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo img{height:58px;width:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+       font:700 16px 'Montserrat',sans-serif;color:#fff;background:var(--btn);padding:14px 26px;border-radius:999px;
+       box-shadow:0 10px 24px rgba(106,47,163,.28), inset 0 1px 0 rgba(255,255,255,.25);text-decoration:none;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(106,47,163,.34)}
+  .btn.small{padding:10px 18px;font-size:14px}
+  .btn.pink{background:var(--grad)}
+
+  .pill{display:inline-block;background:var(--btn);color:#fff;font-weight:600;font-size:15px;padding:8px 20px;border-radius:999px;
+        box-shadow:0 6px 16px rgba(106,47,163,.22)}
+  h1,h2{font-weight:800;line-height:1.15;letter-spacing:-.5px}
+  h2{font-size:clamp(26px,4.2vw,38px);text-align:center;margin:14px 0 8px}
+  .accent{color:var(--pink)}
+  .sec{padding:44px 0}
+  .sec-head{text-align:center;margin-bottom:26px}
+  .sec-head p{color:var(--plum2);max-width:560px;margin:0 auto}
+  .card{background:var(--card);border:1.5px solid rgba(255,255,255,.9);border-radius:24px;
+        box-shadow:0 10px 30px rgba(123,63,179,.10);backdrop-filter:blur(6px)}
+
+  /* hero */
+  .hero{padding:26px 0 30px}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+  .hero h1{font-size:clamp(32px,5.4vw,56px);margin:16px 0 14px}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--plum2);max-width:540px}
+  .hero p.lead b{color:var(--plum)}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+  .hero .note{font-size:14px;color:var(--plum2);font-weight:500}
+  .hero-art{position:relative;justify-self:center}
+  .hero-art img{width:min(320px,70vw);filter:drop-shadow(0 18px 30px rgba(123,63,179,.22));animation:float 4s ease-in-out infinite}
+  .spark{position:absolute;color:var(--violet);font-size:30px}
+  @keyframes float{50%{transform:translateY(-10px)}}
+
+  /* features */
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .feat{padding:22px 16px;text-align:center}
+  .feat svg{width:52px;height:52px;margin:0 auto 10px}
+  .feat b{display:block;font-size:16px;font-weight:800;line-height:1.25}
+  .feat span{font-size:13px;color:var(--plum2)}
+
+  /* courses */
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .course{padding:22px 22px 24px;position:relative;overflow:hidden}
+  .course img{height:110px;width:auto;margin:0 auto 6px}
+  .course h3{font-size:21px;font-weight:800;text-align:center}
+  .course .age{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--pink);margin-bottom:10px}
+  .course p{font-size:14.5px;color:var(--plum2);text-align:center}
+
+  /* steps */
+  .steps{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .step{display:flex;align-items:center;gap:16px;padding:14px 18px}
+  .num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;
+       background:var(--btn);border:3px solid #fff;box-shadow:0 4px 12px rgba(106,47,163,.25)}
+  .step:nth-child(even) .num{background:linear-gradient(180deg,#f07fb4,#e0489a)}
+  .step b{display:block;font-size:17px;font-weight:800}
+  .step span{font-size:14px;color:var(--plum2)}
+
+  /* teachers */
+  .teachers{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:820px;margin:0 auto}
+  .teacher{padding:22px;display:flex;gap:16px;align-items:center}
+  .teacher img{width:96px;flex:none}
+  .teacher h3{font-size:21px;font-weight:800}
+  .teacher .ielts{display:inline-block;background:var(--grad);color:#fff;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin:4px 0 6px}
+  .teacher p{font-size:14px;color:var(--plum2)}
+
+  /* form */
+  .form-sec .wrap{max-width:760px}
+  .form-card{padding:30px 28px 28px;position:relative}
+  .form-card .mascot{position:absolute;right:18px;top:-58px;width:104px;filter:drop-shadow(0 8px 14px rgba(123,63,179,.2))}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  label{font-weight:700;font-size:14.5px}
+  label .opt{font-weight:500;color:var(--plum2);font-size:13px}
+  input,select,textarea{font:500 16px 'Montserrat',sans-serif;color:var(--plum);background:#fff;border:1.5px solid var(--line);
+       border-radius:14px;padding:13px 14px;width:100%;outline:none;transition:border-color .15s, box-shadow .15s;-webkit-appearance:none;appearance:none}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%237b3fb3' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+         background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+  textarea{resize:vertical;min-height:84px}
+  input:focus,select:focus,textarea:focus{border-color:var(--violet2);box-shadow:0 0 0 4px rgba(155,91,209,.15)}
+  .contact-box{background:rgba(239,227,251,.7);border:1.5px dashed rgba(155,91,209,.45);border-radius:18px;padding:14px 14px 2px;margin-bottom:14px}
+  .contact-box .hint{font-size:13px;color:var(--plum2);margin:-2px 0 12px;font-weight:500}
+  .contact-box.err{border-color:var(--pink);background:rgba(240,127,180,.10)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;pointer-events:none;width:1px}
+  .chips label{font-weight:600;font-size:14px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;transition:.15s}
+  .chips input:checked+label{background:var(--btn);color:#fff;border-color:transparent}
+  .chips input:focus-visible+label{box-shadow:0 0 0 4px rgba(155,91,209,.25)}
+  .err-msg{color:#c4206e;font-size:13px;font-weight:600;min-height:0}
+  .submit{width:100%;font-size:17px;padding:17px;margin-top:6px}
+  .submit[disabled]{opacity:.7;cursor:wait;transform:none}
+  .privacy{font-size:12.5px;color:var(--plum2);text-align:center;margin-top:12px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .success{display:none;text-align:center;padding:10px 0}
+  .success img{width:130px;margin:0 auto 10px}
+  .success h3{font-size:26px;font-weight:800;margin-bottom:8px}
+  .success p{color:var(--plum2)}
+  .form-card.done form{display:none}
+  .form-card.done .success{display:block}
+  .form-card.done .mascot{display:none}
+
+  footer{padding:30px 0 40px;text-align:center;font-size:14px;color:var(--plum2)}
+  footer img{height:42px;margin:0 auto 8px}
+  footer b{color:var(--plum)}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-art img{animation:none}}
+
+  @media (max-width:860px){
+    .feats{grid-template-columns:1fr 1fr}
+    .courses{grid-template-columns:1fr}
+    .course{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;align-items:center;text-align:left}
+    .course img{grid-row:span 3;height:auto;width:96px;margin:0}
+    .course h3,.course .age,.course p{text-align:left}
+    .course .age{margin-bottom:2px}
+    .teachers{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .logo img{height:46px}
+    .hero{padding-top:6px}
+    .hero .wrap{grid-template-columns:1fr;text-align:center}
+    .hero-art{order:-1;margin-bottom:-8px}
+    .hero-art img{width:190px}
+    .hero p.lead{margin:0 auto}
+    .hero .cta{justify-content:center;flex-direction:column}
+    .hero .cta .btn{width:100%}
+    .sec{padding:34px 0}
+    .grid2{grid-template-columns:1fr;gap:0}
+    .form-card{padding:26px 18px 22px}
+    .form-card .mascot{width:84px;top:-48px;right:10px}
+    .feat{padding:18px 10px}
+    .teacher img{width:80px}
+  }
+</style>
+</head>
+<body>
+<div class="waves" aria-hidden="true">
+  <svg class="w1" viewBox="0 0 600 400"><path d="M0 0h600c-60 70-150 90-240 120S170 210 120 290 30 380 0 400z" fill="#c9a6ee"/><path d="M0 0h480c-50 60-130 80-210 105S130 190 90 260 20 350 0 360z" fill="#dcc2f5"/></svg>
+  <svg class="w2" viewBox="0 0 600 400"><path d="M0 0h600c-60 70-150 90-240 120S170 210 120 290 30 380 0 400z" fill="#c9a6ee"/><path d="M0 0h480c-50 60-130 80-210 105S130 190 90 260 20 350 0 360z" fill="#e7c6ef"/></svg>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Elevate Academy"><img src="img/logo.png" alt="Elevate Academy"></a>
+    <a class="btn small" href="#form">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill">Онлайн-академия английского языка</span>
+        <h1>Английский, на котором <span class="accent">хочется говорить</span></h1>
+        <p class="lead">Мини-группы по <b>3–4 человека</b>, разговорная практика на каждом уроке и контроль прогресса между занятиями.</p>
+        <div class="cta">
+          <a class="btn pink" href="#form">Бесплатный пробный урок</a>
+          <span class="note">Без обязательств</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="spark" style="left:-6px;top:20px">✦</span>
+        <span class="spark" style="right:0;top:-6px;font-size:22px;color:var(--pink)">✦</span>
+        <img src="img/hero.png" alt="Аксолотль Elevate">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:10px">
+    <div class="wrap">
+      <div class="feats">
+        <div class="card feat reveal">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="7" fill="#8a4cc4"/><circle cx="11" cy="18" r="5" fill="#b57fe0"/><circle cx="37" cy="18" r="5" fill="#b57fe0"/><path d="M12 40c0-8 5-13 12-13s12 5 12 13z" fill="#8a4cc4"/><path d="M2 38c0-6 4-10 9-10 2 0 3 .3 4 1-2 3-3 6-3 9zM46 38c0-6-4-10-9-10-2 0-3 .3-4 1 2 3 3 6 3 9z" fill="#b57fe0"/></svg>
+          <b>Мини-группы</b><span>3–4 человека</span>
+        </div>
+        <div class="card feat reveal">
+          <svg viewBox="0 0 48 48"><rect x="3" y="7" width="28" height="20" rx="6" fill="#b57fe0"/><path d="M9 27v7l7-7z" fill="#b57fe0"/><rect x="15" y="17" width="30" height="20" rx="6" fill="#8a4cc4"/><path d="M39 37v6l-7-6z" fill="#8a4cc4"/><circle cx="23" cy="27" r="2.2" fill="#fff"/><circle cx="30" cy="27" r="2.2" fill="#fff"/><circle cx="37" cy="27" r="2.2" fill="#fff"/></svg>
+          <b>Разговорная практика</b><span>на каждом уроке</span>
+        </div>
+        <div class="card feat reveal">
+          <svg viewBox="0 0 48 48"><rect x="6" y="28" width="8" height="14" rx="2" fill="#8a4cc4"/><rect x="20" y="20" width="8" height="22" rx="2" fill="#8a4cc4"/><rect x="34" y="12" width="8" height="30" rx="2" fill="#8a4cc4"/><path d="M5 22 18 12l8 6 15-12" stroke="#e8559b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 5h7v7" stroke="#e8559b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Контроль прогресса</b><span>индивидуально</span>
+        </div>
+        <div class="card feat reveal">
+          <svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="23" rx="4" fill="#8a4cc4"/><rect x="11" y="13" width="26" height="15" rx="2" fill="#e2cff6"/><path d="M3 36h42l-3 5H6z" fill="#b57fe0"/><path d="m24 16 1.4 3.2 3.4.3-2.6 2.2.8 3.3-3-1.8-3 1.8.8-3.3-2.6-2.2 3.4-.3z" fill="#e8559b"/></svg>
+          <b>Онлайн</b><span>из любой точки</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">Курсы</span>
+        <h2>Какой курс вам <span class="accent">подойдёт?</span></h2>
+        <p>Не уверены? Выберите «Помогите выбрать» в заявке — подберём на пробном уроке.</p>
+      </div>
+      <div class="courses">
+        <div class="card course reveal">
+          <img src="img/kids.png" alt="">
+          <h3>Kids English</h3><span class="age">для детей</span>
+          <p>Английский через игру и общение: ребёнок говорит с первого урока и не боится ошибиться.</p>
+        </div>
+        <div class="card course reveal">
+          <img src="img/general.png" alt="">
+          <h3>General English</h3><span class="age">подростки и взрослые</span>
+          <p>Говорение, грамматика, лексика, чтение и аудирование — уверенный английский для жизни и учёбы.</p>
+        </div>
+        <div class="card course reveal">
+          <img src="img/ielts.png" alt="">
+          <h3>IELTS</h3><span class="age">подготовка к экзамену</span>
+          <p>Все четыре части экзамена, стратегии и регулярные пробные тесты с разбором.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">Бесплатно и без обязательств</span>
+        <h2>Как проходит <span class="accent">пробный урок</span></h2>
+      </div>
+      <div class="steps">
+        <div class="card step reveal"><div class="num">1</div><div><b>Оставляете заявку</b><span>Мы пишем вам и предлагаем удобное время</span></div></div>
+        <div class="card step reveal"><div class="num">2</div><div><b>Урок онлайн один на один</b><span>Только вы и преподаватель</span></div></div>
+        <div class="card step reveal"><div class="num">3</div><div><b>Тест по всем навыкам</b><span>Говорение, аудирование, чтение, письмо</span></div></div>
+        <div class="card step reveal"><div class="num">4</div><div><b>Разбор результата</b><span>Что получается и над чем работать</span></div></div>
+        <div class="card step reveal"><div class="num">5</div><div><b>Подбор группы</b><span>3–4 человека под ваш уровень и график</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">Преподаватели</span>
+        <h2>Кто будет <span class="accent">учить</span></h2>
+      </div>
+      <div class="teachers">
+        <div class="card teacher reveal">
+          <img src="img/safina.png" alt="">
+          <div><h3>Miss Safina</h3><span class="ielts">IELTS 8.0</span><p>Высшее педагогическое образование, сертификат TESOL/TEFL</p></div>
+        </div>
+        <div class="card teacher reveal">
+          <img src="img/noza.png" alt="">
+          <div><h3>Miss Noza</h3><span class="ielts">IELTS 7.5</span><p>Сертификат TESOL/TEFL</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec form-sec" id="form">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">Заявка</span>
+        <h2>Запишитесь на <span class="accent">бесплатный пробный урок</span></h2>
+        <p>Заполните форму — мы свяжемся с вами и подберём удобное время.</p>
+      </div>
+
+      <div class="card form-card" id="formCard" style="margin-top:56px">
+        <img class="mascot" src="img/form.png" alt="">
+        <form id="leadForm" novalidate>
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Например, Малика" required maxlength="80">
+            <div class="err-msg" data-for="name"></div>
+          </div>
+
+          <div class="contact-box" id="contactBox">
+            <label style="display:block;margin-bottom:2px">Как с вами связаться?</label>
+            <p class="hint">Укажите телефон или Telegram — а лучше оба, так мы точно до вас дойдём.</p>
+            <div class="grid2">
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="20">
+              </div>
+              <div class="field">
+                <label for="telegram">Telegram</label>
+                <input id="telegram" name="telegram" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username" maxlength="40">
+              </div>
+            </div>
+            <div class="err-msg" data-for="contact" style="margin:-6px 0 12px"></div>
+          </div>
+
+          <div class="field">
+            <label>Кто будет заниматься?</label>
+            <div class="chips">
+              <input type="radio" name="student" id="st1" value="Ребёнок"><label for="st1">Ребёнок</label>
+              <input type="radio" name="student" id="st2" value="Подросток"><label for="st2">Подросток</label>
+              <input type="radio" name="student" id="st3" value="Я сам(а)"><label for="st3">Я сам(а)</label>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="age">Возраст ученика <span class="opt">(необязательно)</span></label>
+              <input id="age" name="age" inputmode="numeric" placeholder="Например, 12" maxlength="3">
+            </div>
+            <div class="field">
+              <label for="course">Курс</label>
+              <select id="course" name="course">
+                <option value="Помогите выбрать">Помогите выбрать</option>
+                <option>Kids English</option>
+                <option>General English</option>
+                <option>IELTS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Когда удобно заниматься? <span class="opt">(можно несколько)</span></label>
+            <div class="chips">
+              <input type="checkbox" name="time" id="t1" value="Утро"><label for="t1">Утро</label>
+              <input type="checkbox" name="time" id="t2" value="День"><label for="t2">День</label>
+              <input type="checkbox" name="time" id="t3" value="Вечер"><label for="t3">Вечер</label>
+              <input type="checkbox" name="time" id="t4" value="Выходные"><label for="t4">Выходные</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="comment">Комментарий <span class="opt">(необязательно)</span></label>
+            <textarea id="comment" name="comment" maxlength="600" placeholder="Цель, уровень, вопросы — всё, что поможет нам подготовиться"></textarea>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label for="website">Не заполняйте</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+          <button class="btn pink submit" type="submit" id="submitBtn">Записаться на пробный урок</button>
+          <div class="err-msg" id="sendErr" style="text-align:center;margin-top:10px"></div>
+          <p class="privacy">Нажимая кнопку, вы соглашаетесь, что мы свяжемся с вами по указанным контактам.</p>
+        </form>
+
+        <div class="success" role="status" aria-live="polite">
+          <img src="img/ok.png" alt="">
+          <h3>Заявка отправлена!</h3>
+          <p>Спасибо! Мы свяжемся с вами в ближайшее время и подберём удобное время для пробного урока.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="img/logo.png" alt="Elevate Academy">
+  <p><b>Elevate Academy</b> — Learn. Practice. Progress.</p>
+</footer>
+
+<script>
+/* ====== НАСТРОЙКА: вставьте сюда ссылку на веб-приложение Google Apps Script ====== */
+const SCRIPT_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE';
+/* =================================================================================== */
+
+(function(){
+  const form = document.getElementById('leadForm');
+  const card = document.getElementById('formCard');
+  const btn = document.getElementById('submitBtn');
+  const box = document.getElementById('contactBox');
+  const phone = document.getElementById('phone');
+  const tg = document.getElementById('telegram');
+  const age = document.getElementById('age');
+  const msg = k => form.querySelector('.err-msg[data-for="'+k+'"]');
+
+  // Phone: keep digits, format +998 XX XXX XX XX
+  phone.addEventListener('focus', () => { if(!phone.value) phone.value = '+998 '; });
+  phone.addEventListener('blur', () => { if(phone.value.trim() === '+998') phone.value = ''; });
+  phone.addEventListener('input', () => {
+    let d = phone.value.replace(/\D/g,'');
+    if (!d) { phone.value=''; return; }
+    if (d.startsWith('998') && d.length > 3) {
+      const r = d.slice(3,12);
+      const p = [r.slice(0,2), r.slice(2,5), r.slice(5,7), r.slice(7,9)].filter(Boolean);
+      phone.value = '+998 ' + p.join(' ');
+    } else if (d === '998') {
+      phone.value = '+998 ';
+    } else {
+      phone.value = '+' + d.slice(0,15);
+    }
+    clearContactErr();
+  });
+  tg.addEventListener('input', clearContactErr);
+  tg.addEventListener('blur', () => {
+    let v = tg.value.trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'').replace(/^@+/,'');
+    tg.value = v ? '@' + v : '';
+  });
+  age.addEventListener('input', () => { age.value = age.value.replace(/\D/g,'').slice(0,3); });
+  document.getElementById('name').addEventListener('input', () => msg('name').textContent = '');
+
+  function clearContactErr(){ box.classList.remove('err'); msg('contact').textContent=''; }
+
+  function validate(){
+    let ok = true;
+    const name = form.elements['name'].value.trim();
+    if (name.length < 2) { msg('name').textContent = 'Пожалуйста, укажите имя'; ok = false; }
+    const pd = phone.value.replace(/\D/g,'');
+    const t = tg.value.trim().replace(/^@/,'');
+    const phoneOk = pd.length >= 9;
+    const tgOk = /^[A-Za-z0-9_]{4,32}$/.test(t);
+    if (!phoneOk && !tgOk) {
+      box.classList.add('err');
+      msg('contact').textContent = (pd.length || t) ? 'Проверьте телефон или Telegram' : 'Укажите телефон или Telegram';
+      ok = false;
+    } else if (pd.length && !phoneOk) {
+      box.classList.add('err'); msg('contact').textContent = 'Номер телефона выглядит неполным'; ok = false;
+    } else if (t && !tgOk) {
+      box.classList.add('err'); msg('contact').textContent = 'Telegram: только латиница, цифры и _, от 4 символов'; ok = false;
+    }
+    if (!ok) {
+      const first = form.querySelector('.err-msg:not(:empty)');
+      if (first) first.closest('.field, .contact-box').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    return ok;
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    document.getElementById('sendErr').textContent = '';
+    if (form.website.value) return;           // spam bot
+    if (!validate()) return;
+
+    const qs = new URLSearchParams(location.search);
+    const data = new URLSearchParams({
+      name: form.elements['name'].value.trim(),
+      phone: phone.value.trim(),
+      telegram: tg.value.trim(),
+      student: (form.querySelector('input[name="student"]:checked')||{}).value || '',
+      age: age.value.trim(),
+      course: form.course.value,
+      time: [...form.querySelectorAll('input[name="time"]:checked')].map(i=>i.value).join(', '),
+      comment: form.comment.value.trim(),
+      source: qs.get('utm_source') || qs.get('src') || (document.referrer ? new URL(document.referrer).hostname : 'прямой заход')
+    });
+
+    btn.disabled = true; btn.textContent = 'Отправляем…';
+    try {
+      if (SCRIPT_URL.startsWith('PASTE')) throw new Error('not configured');
+      await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body:data });
+      card.classList.add('done');
+      card.scrollIntoView({behavior:'smooth', block:'center'});
+    } catch (err) {
+      document.getElementById('sendErr').textContent = SCRIPT_URL.startsWith('PASTE')
+        ? 'Форма ещё не подключена к таблице.'
+        : 'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';
+      btn.disabled = false; btn.textContent = 'Записаться на пробный урок';
+    }
+  });
+
+  // reveal on scroll
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+  }), {threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
